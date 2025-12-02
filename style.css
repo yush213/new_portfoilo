@@ -1,0 +1,85 @@
+/* Compact alternative style - intentionally different look */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+  color: #e6f0ff;
+  background: linear-gradient(180deg,#071428 0%, #092a54 60%);
+  min-height: 100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Video background: place video behind hero content */
+#hero { position: relative; overflow: hidden; }
+#video-background {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 120%; height: 120%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+  filter: brightness(0.35) saturate(0.9);
+}
+
+/* Simple top bar */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0.6rem 1rem; backdrop-filter: blur(6px);
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+}
+.logo { color:#fff; font-weight:700; letter-spacing:0.6px; }
+.nav-links { list-style:none; display:flex; gap:0.5rem; }
+.nav-links a { color:#cfe8ff; text-decoration:none; padding:0.35rem 0.65rem; border-radius:6px; font-size:0.95rem; }
+.nav-links a:hover { background: rgba(255,255,255,0.05); color:#fff; }
+.menu-toggle { display:none; background:transparent; border:1px solid rgba(255,255,255,0.06); color:#dff0ff; padding:0.25rem 0.5rem; border-radius:6px; }
+
+/* Hero - centered translucent card */
+#hero { position:relative; display:flex; align-items:center; justify-content:center; min-height: calc(100vh - 56px); padding-top:0; }
+.hero-content {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  padding: 2.2rem 2.6rem; border-radius:14px; text-align:center; width: min(880px, 92%);
+  box-shadow: 0 10px 30px rgba(3,10,20,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.hero-content h1 { font-size:2.6rem; margin-bottom:0.4rem; color:#f8fbff; letter-spacing:1px; }
+.hero-content p { color:#cde6ff; opacity:0.95; font-size:1.05rem; }
+
+/* Sections use compact cards */
+section { padding:3rem 1rem; }
+.section-container { max-width:1100px; margin:0 auto; }
+section h2 { text-align:center; color:#e9f2ff; margin-bottom:1.25rem; font-size:1.8rem; }
+.section-card { background: rgba(255,255,255,0.03); padding:1.25rem; border-radius:10px; border:1px solid rgba(255,255,255,0.03); }
+
+/* Skills - small pills */
+.skills-container { display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center; }
+.skill-item { background: rgba(255,255,255,0.02); color:#d8ecff; padding:0.65rem 0.9rem; border-radius:999px; font-weight:600; font-size:0.95rem; }
+
+/* Projects grid - minimalist */
+#projects-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+.project-card { background:transparent; padding:0.8rem; border-radius:8px; border:1px solid rgba(255,255,255,0.04); color:#dff0ff; display:flex; flex-direction:column; gap:0.5rem; }
+.project-card img { width:100%; height:140px; object-fit:cover; border-radius:6px; }
+.project-card h3 { font-size:1.05rem; margin-top:0.4rem; }
+.project-card p { font-size:0.9rem; color:#cfe8ff; opacity:0.9; }
+.btn { display:inline-block; padding:0.45rem 0.8rem; background:#0ea5e9; color:#02203a; border-radius:8px; text-decoration:none; font-weight:700; }
+
+/* Contact */
+form { display:grid; gap:0.6rem; max-width:640px; margin:0 auto; }
+input, textarea { padding:0.6rem; border-radius:8px; border:1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.15); color:#e8f6ff; }
+button[type='submit'] { background:#06b6d4; color:#002a36; border:none; padding:0.7rem; border-radius:8px; font-weight:700; cursor:pointer; }
+
+footer { text-align:center; padding:1.25rem; color:#cfe8ff; opacity:0.9; }
+
+/* Responsive tweaks */
+@media (max-width:760px) {
+  .nav-links { display:none; }
+  .menu-toggle { display:block; }
+  .hero-content h1 { font-size:1.9rem; }
+}
+
+/* Mobile: show nav when open (toggle adds .open) */
+@media (max-width:760px) {
+  .nav-links.open { display:flex; flex-direction:column; position:absolute; top:56px; right:12px; background: rgba(2,8,20,0.6); padding:0.6rem; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+  .nav-links.open a { display:block; padding:0.5rem 0.75rem; }
+}
